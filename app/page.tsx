@@ -119,11 +119,8 @@ export default function Home() {
                   sizes="(max-width: 1024px) 100vw, 520px"
                   className="h-full w-full object-cover"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent px-3.5 pb-2.5 pt-8">
-                  <div className="flex items-center justify-between font-mono text-[11px]">
-                    <span className="font-bold text-emerald-400">● OFFICIAL ROBLOX PREVIEW (16:9)</span>
-                    <span className="text-slate-300">Place #71600459831333</span>
-                  </div>
+                <div className="pointer-events-none absolute left-3 top-3 rounded-md border border-slate-700/80 bg-slate-950/85 px-2.5 py-1 font-mono text-[10px] font-bold text-emerald-400 backdrop-blur">
+                  ● OFFICIAL ROBLOX PREVIEW · 16:9
                 </div>
               </div>
 
