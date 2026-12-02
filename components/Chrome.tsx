@@ -8,7 +8,7 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-800/90 bg-[#080c14]/90 backdrop-blur-md">
       <div className="border-b border-slate-800/60 bg-slate-950/80 px-4 py-1 text-[11px] font-mono text-slate-400">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -27,7 +27,7 @@ export function Nav() {
         </div>
       </div>
 
-      <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-4 py-2.5">
+      <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-4 py-2.5">
         <Link
           href="/"
           className="font-display flex shrink-0 items-center gap-2.5 text-base sm:text-lg font-extrabold tracking-tight text-white"
@@ -72,7 +72,7 @@ export function Footer() {
 
   return (
     <footer className="mt-16 border-t border-slate-800 bg-[#060910]">
-      <div className="mx-auto max-w-6xl px-4 py-10 text-xs text-slate-400">
+      <div className="mx-auto max-w-7xl px-4 py-10 text-xs text-slate-400">
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div className="max-w-xl space-y-1.5">
             <h2 className="text-sm font-extrabold text-white">{footer.aboutTitle}</h2>

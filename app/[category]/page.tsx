@@ -28,7 +28,7 @@ export default async function CategoryPage({ params }: Props) {
   if (docs.length === 0) notFound();
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8">
+    <main className="mx-auto max-w-7xl px-4 py-8">
       <div className="border-b border-slate-800 pb-4">
         <nav className="font-mono text-xs text-slate-400">
           <Link href="/" className="text-rose-400 hover:underline">{site.siteName}</Link> / {categoryLabel(category)}

@@ -58,13 +58,13 @@ const TACTICAL_MODULES = [
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6">
+    <main className="mx-auto max-w-7xl px-4 py-6">
       <JsonLd data={websiteSchema()} />
 
       {/* Tactical Command Hero */}
       <section className="relative overflow-hidden rounded-2xl border border-slate-800 bg-[#0c1220] shadow-2xl">
-        <div className="grid lg:grid-cols-12">
-          <div className="relative z-10 p-6 sm:p-8 lg:col-span-7">
+        <div className="grid items-center gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:gap-8">
+          <div className="relative z-10 lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/35 bg-rose-500/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-rose-300">
               <span>STREET LIFE REMASTERED · TACTICAL COMPANION</span>
             </div>
@@ -107,16 +107,77 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative min-h-[220px] lg:col-span-5">
-            <Image
-              src={site.hero.image.src}
-              alt={site.hero.image.alt}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 480px"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0c1220] via-[#0c1220]/40 to-transparent lg:bg-gradient-to-r lg:from-[#0c1220] lg:via-[#0c1220]/35 lg:to-transparent" />
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950 shadow-xl">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
+                <Image
+                  src={site.hero.image.src}
+                  alt={site.hero.image.alt}
+                  width={768}
+                  height={432}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 520px"
+                  className="h-full w-full object-cover"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent px-3.5 pb-2.5 pt-8">
+                  <div className="flex items-center justify-between font-mono text-[11px]">
+                    <span className="font-bold text-emerald-400">● OFFICIAL ROBLOX PREVIEW (16:9)</span>
+                    <span className="text-slate-300">Place #71600459831333</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 divide-x divide-slate-800 border-t border-slate-800 bg-[#080d18]">
+                <a
+                  href="#armory-workbench"
+                  className="flex items-center gap-2 p-2.5 transition hover:bg-slate-900/90"
+                >
+                  <Image
+                    src="/images/gamepasses/gp_1038283334.png"
+                    alt="FrozenDrac Spawner"
+                    width={36}
+                    height={36}
+                    className="h-9 w-9 shrink-0 rounded-lg bg-slate-900/90 p-0.5 object-contain"
+                  />
+                  <div className="min-w-0">
+                    <span className="block truncate text-[11px] font-bold text-white">FrozenDrac</span>
+                    <span className="block font-mono text-[10px] font-bold text-amber-400">6,500 R$</span>
+                  </div>
+                </a>
+                <a
+                  href="#armory-workbench"
+                  className="flex items-center gap-2 p-2.5 transition hover:bg-slate-900/90"
+                >
+                  <Image
+                    src="/images/gamepasses/gp_989666287.png"
+                    alt="HoneyBadger Spawner"
+                    width={36}
+                    height={36}
+                    className="h-9 w-9 shrink-0 rounded-lg bg-slate-900/90 p-0.5 object-contain"
+                  />
+                  <div className="min-w-0">
+                    <span className="block truncate text-[11px] font-bold text-white">HoneyBadger</span>
+                    <span className="block font-mono text-[10px] font-bold text-amber-400">2,300 R$</span>
+                  </div>
+                </a>
+                <a
+                  href="#armory-workbench"
+                  className="flex items-center gap-2 p-2.5 transition hover:bg-slate-900/90"
+                >
+                  <Image
+                    src="/images/gamepasses/gp_981646077.png"
+                    alt="GlockSwitch Spawner"
+                    width={36}
+                    height={36}
+                    className="h-9 w-9 shrink-0 rounded-lg bg-slate-900/90 p-0.5 object-contain"
+                  />
+                  <div className="min-w-0">
+                    <span className="block truncate text-[11px] font-bold text-white">GlockSwitch</span>
+                    <span className="block font-mono text-[10px] font-bold text-amber-400">2,000 R$</span>
+                  </div>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
