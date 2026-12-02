@@ -35,7 +35,8 @@ export default async function CategoryPage({ params }: Props) {
         <Link href="/" className="hover:underline">{site.siteName}</Link> / {categoryLabel(category)}
       </nav>
       <h1 className="mt-2 text-3xl font-bold">{site.gameName} {categoryLabel(category)}</h1>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+      <AdBanner placement="slr_category_top" />
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
         {docs.map((d) => (
           <li key={d.slug}>
             <Link href={`/${d.category}/${d.slug}`} className="block h-full overflow-hidden rounded-2xl border border-b-4 border-[hsl(var(--border))] bg-[hsl(var(--card))] transition hover:-translate-y-0.5 hover:border-[hsl(var(--theme))]">
@@ -59,7 +60,6 @@ export default async function CategoryPage({ params }: Props) {
           </li>
         ))}
       </ul>
-      <AdBanner />
     </main>
   );
 }

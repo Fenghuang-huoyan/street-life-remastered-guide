@@ -32,7 +32,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-12">
+      <AdBanner placement="slr_home_top" />
+
+      <section className="py-10">
         <p className="text-sm font-bold uppercase tracking-wide text-[hsl(var(--theme))]">{start.eyebrow}</p>
         <h2 className="mt-2 text-3xl font-bold">{start.title}</h2>
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -61,8 +63,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-
-      <AdBanner />
 
       <section className="py-10">
         <h2 className="text-3xl font-bold">{aboutGame.title}</h2>
