@@ -1,47 +1,60 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #080c14;
+  --foreground: #f1f5f9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-display), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-/* 颜色一律取配置层注入的主题变量（见 app/layout.tsx 的 themeVars） */
 body {
-  background: hsl(var(--bg));
-  color: hsl(var(--fg));
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #080c14;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(225, 29, 72, 0.11), transparent 36%),
+    radial-gradient(circle at 85% 10%, rgba(245, 158, 11, 0.08), transparent 34%),
+    radial-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  color: #f1f5f9;
+  font-family: var(--font-display), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 }
 
-/* 粗圆体标题 */
 h1, h2, h3, .font-display {
-  font-family: var(--font-display), "Arial Rounded MT Bold", Arial, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
-/* 游戏风立体按钮：圆角 + 底部加厚阴影边，按下时下沉 */
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 42px;
   border-radius: 0.75rem;
-  padding: 0.625rem 1.25rem;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  border-bottom: 4px solid;
-  transition: transform 80ms, border-bottom-width 80ms, filter 120ms;
+  transition: transform 120ms ease, filter 150ms ease, border-color 150ms ease;
 }
-.btn:hover { filter: brightness(1.06); }
-.btn:active { transform: translateY(2px); border-bottom-width: 2px; }
-.btn-theme { background: hsl(var(--theme)); color: #fff; border-color: hsl(var(--theme-shadow)); }
-.btn-accent { background: hsl(var(--accent)); color: hsl(var(--accent-fg)); border-color: hsl(var(--accent-shadow)); }
-.btn-plain { background: hsl(var(--card)); color: hsl(var(--fg)); border: 1px solid hsl(var(--border)); border-bottom: 4px solid hsl(var(--border)); }
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(1px); }
+.btn-theme {
+  background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+  color: #ffffff;
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  box-shadow: 0 8px 20px rgba(225, 29, 72, 0.28);
+}
+.btn-accent {
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+  color: #0f172a;
+  border: 1px solid rgba(252, 211, 77, 0.5);
+}
+.btn-plain {
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  border: 1px solid rgba(71, 85, 105, 0.65);
+}

@@ -48,10 +48,10 @@ export const site = {
 
   // ---- SEO 元数据 ----
   meta: {
-    title: "Street Life Remastered Wiki — Money Methods, Gangs, Guns, Cars",
+    title: "Street Life Remastered Workbench — Gun Spawner Prices, Robux Calc & $2M Heist Guide",
     description:
-      "Fan-made Street Life Remastered wiki for Roblox: money methods, how to join a gang, guns, cars, robberies, badges and private-server admin, each page citing its sources.",
-    keywords: "Street Life Remastered, Roblox, wiki, gangs, guns, cars, money methods, codes",
+      "Street Life Remastered tactical workbench (Dec 2026): all 31 official Gamepass & Gun Spawner Robux prices, gift-card optimizer, $0-to-$2M printer & heist routes, gang turfs, and all 13 badges.",
+    keywords: "Street Life Remastered, gun spawner prices, gamepasses, money methods, robberies, gangs, admin commands, Roblox",
   },
 
   // ---- 官方链接（手册：只放官方和正经社群，不留 404）----

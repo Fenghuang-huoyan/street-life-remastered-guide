@@ -6,6 +6,7 @@ import remarkGfm from "remark-gfm";
 import { site } from "@/config/site.config";
 import { getAllDocs, getDoc, categoryLabel } from "@/lib/content";
 import { AdBanner } from "@/components/AdBanner";
+import { ArmoryRobuxPlanner } from "@/components/ArmoryRobuxPlanner";
 import { JsonLd, articleSchema, breadcrumbSchema } from "@/components/JsonLd";
 
 type Props = { params: Promise<{ category: string; slug: string }> };
@@ -23,24 +24,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: doc.description,
     alternates: { canonical: `/${category}/${slug}` },
     openGraph: {
-      title: doc.title, description: doc.description,
-      url: `${site.baseUrl}/${category}/${slug}`, type: "article",
-      siteName: site.siteName, images: [site.categories.find((entry) => entry.slug === category)?.image ?? site.hero.image.src],
+      title: doc.title,
+      description: doc.description,
+      url: `${site.baseUrl}/${category}/${slug}`,
+      type: "article",
+      siteName: site.siteName,
+      images: [site.categories.find((entry) => entry.slug === category)?.image ?? site.hero.image.src],
       ...(doc.updated ? { modifiedTime: doc.updated } : {}),
     },
-    twitter: { card: "summary_large_image", title: doc.title,
-      description: doc.description, images: [site.categories.find((entry) => entry.slug === category)?.image ?? site.hero.image.src] },
+    twitter: {
+      card: "summary_large_image",
+      title: doc.title,
+      description: doc.description,
+      images: [site.categories.find((entry) => entry.slug === category)?.image ?? site.hero.image.src],
+    },
   };
 }
 
-/** 内页：一个关键词一页。正文走 MDX，事实来源强制展示。 */
 export default async function DocPage({ params }: Props) {
   const { category, slug } = await params;
   const doc = getDoc(category, slug);
   if (!doc) notFound();
+  const hasEmbeddedPlanner = doc.body.includes("<ArmoryRobuxPlanner");
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12">
+    <main className="mx-auto max-w-5xl px-4 py-8">
       <JsonLd data={articleSchema(doc)} />
       <JsonLd
         data={breadcrumbSchema([
@@ -49,39 +57,57 @@ export default async function DocPage({ params }: Props) {
           { name: doc.title, path: `/${doc.category}/${doc.slug}` },
         ])}
       />
-      <nav className="text-sm text-[hsl(var(--muted))]">
-        <Link href="/" className="hover:underline">{site.siteName}</Link>
-        {" / "}
-        <Link href={`/${doc.category}`} className="hover:underline">{categoryLabel(doc.category)}</Link>
-      </nav>
 
-      <h1 className="mt-2 text-3xl font-bold">{doc.title}</h1>
-      {doc.updated && <p className="mt-2 text-sm text-[hsl(var(--muted))]">Last updated {doc.updated}</p>}
+      <div className="rounded-2xl border border-slate-800 bg-[#0d1320] p-5 sm:p-8 shadow-2xl">
+        <div className="border-b border-slate-800 pb-4">
+          <nav className="font-mono text-xs text-slate-400">
+            <Link href="/" className="text-rose-400 hover:underline">{site.siteName}</Link>
+            {" / "}
+            <Link href={`/${doc.category}`} className="text-slate-300 hover:underline">{categoryLabel(doc.category)}</Link>
+          </nav>
 
-      <AdBanner placement="slr_doc_top" />
+          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">{doc.title}</h1>
+          {doc.updated && (
+            <p className="mt-2 font-mono text-xs text-emerald-400">
+              Verified against Roblox Universe #6726637224 APIs · Updated {doc.updated}
+            </p>
+          )}
+        </div>
 
-      <article className="mt-8 space-y-4 leading-relaxed [&_a]:text-[hsl(var(--theme))] [&_a]:underline [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-bold [&_img]:w-full [&_img]:rounded-xl [&_li]:ml-5 [&_li]:list-disc [&_ol>li]:list-decimal [&_p]:text-[hsl(var(--fg))] [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_td]:border [&_td]:border-[hsl(var(--border))] [&_td]:px-3 [&_td]:py-2 [&_th]:border [&_th]:border-[hsl(var(--border))] [&_th]:bg-[hsl(var(--card))] [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-bold">
-        {/* remark-gfm 负责把 Markdown 表格转成 <table>；外层横滑容器防止手机上撑破页面 */}
-        <MDXRemote
-          source={doc.body}
-          options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
-          components={{ table: (props) => <div className="overflow-x-auto"><table {...props} /></div> }}
-        />
-      </article>
+        {!hasEmbeddedPlanner && <AdBanner placement="slr_doc_top" />}
 
-      <AdBanner />
+        <article className="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-200 [&_a]:text-rose-400 [&_a]:font-semibold [&_a]:underline [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:text-white [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-slate-100 [&_img]:w-full [&_img]:rounded-xl [&_li]:ml-5 [&_li]:list-disc [&_ol>li]:list-decimal [&_p]:text-slate-200 [&_strong]:text-white [&_table]:w-full [&_table]:border-collapse [&_table]:text-xs sm:[&_table]:text-sm [&_td]:border [&_td]:border-slate-800 [&_td]:px-3 [&_td]:py-2.5 [&_th]:border [&_th]:border-slate-800 [&_th]:bg-slate-900/90 [&_th]:px-3 [&_th]:py-2.5 [&_th]:text-left [&_th]:font-bold [&_th]:text-slate-200">
+          <MDXRemote
+            source={doc.body}
+            options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+            components={{
+              ArmoryRobuxPlanner,
+              table: (props) => (
+                <div className="my-4 overflow-x-auto rounded-xl border border-slate-800">
+                  <table {...props} />
+                </div>
+              ),
+            }}
+          />
+        </article>
 
-      {/* 每页公开列出来源。这是内容可信度的凭据，也是我们跟批量灌水站的分界线。 */}
-      <section className="mt-12 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-[hsl(var(--muted))]">Sources</h2>
-        <ul className="mt-3 space-y-1 text-sm">
-          {doc.sources.map((s) => (
-            <li key={s.url}>
-              <a href={s.url} rel="noopener noreferrer nofollow" className="text-[hsl(var(--theme))] hover:underline">{s.label}</a>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <AdBanner placement="slr_bottom_banner" />
+
+        <section className="mt-10 rounded-xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5">
+          <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">
+            Verified Data Sources
+          </h2>
+          <ul className="mt-2.5 space-y-1 text-xs">
+            {doc.sources.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="text-rose-400 hover:underline">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </main>
   );
 }

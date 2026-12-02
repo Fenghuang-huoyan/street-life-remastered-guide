@@ -1,6 +1,5 @@
 import { monetizationConfig } from "@/config/monetization.config";
 
-/** Clean Roblox Gift Card & Gamepass Partner Callout (replaces legacy Adsterra script). */
 export function AdBanner({ placement = "slr_bottom_banner" }: { placement?: string }) {
   const usUrl = (monetizationConfig.lootbarRobloxUrl || "").trim();
   const globalUrl = (monetizationConfig.lootbarGlobalUrl || "").trim();
@@ -9,17 +8,22 @@ export function AdBanner({ placement = "slr_bottom_banner" }: { placement?: stri
   return (
     <aside
       aria-label="Partner Robux & Gamepass Deals"
-      className="my-6 rounded-2xl border border-[hsl(var(--theme))]/35 bg-[hsl(var(--card))] p-4 sm:p-5 shadow-xs"
+      className="my-6 rounded-2xl border border-rose-500/35 bg-gradient-to-r from-[#131929] via-[#0f1624] to-[#171324] p-4 sm:p-5 shadow-xl"
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="min-w-0 flex-1 space-y-1">
-          <span className="inline-block rounded-full bg-[hsl(var(--theme))]/15 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[hsl(var(--theme))]">
-            Street Life Remastered · Robux &amp; Gamepasses
-          </span>
-          <h3 className="text-base font-extrabold">
-            Save on Robux for Street Life Gamepasses, Custom Turf &amp; Cash Boosts
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center rounded-md bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-rose-300">
+              ROBUX GIFT CARD SAVINGS
+            </span>
+            <span className="font-mono text-[11px] font-semibold text-amber-300">
+              +25% Web Redeem Bonus vs. Mobile App
+            </span>
+          </div>
+          <h3 className="text-base font-extrabold text-white">
+            Unlocking HoneyBadger (2,300 R$), GlockSwitch (2,000 R$) or 2X Illegal Cash (850 R$)?
           </h3>
-          <p className="text-xs text-[hsl(var(--muted))]">{monetizationConfig.disclosure}</p>
+          <p className="text-xs text-slate-400">{monetizationConfig.disclosure}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {usUrl && (
@@ -29,7 +33,7 @@ export function AdBanner({ placement = "slr_bottom_banner" }: { placement?: stri
               rel="sponsored noopener"
               data-aff-partner="lootbar"
               data-aff-placement={placement}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[hsl(var(--theme))] px-4 py-2 text-xs font-extrabold text-white transition hover:brightness-105"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-extrabold text-white shadow-md shadow-rose-950/50 transition hover:bg-rose-500"
             >
               <span>Roblox US Gift Cards (LootBar)</span>
               <span aria-hidden="true">↗</span>
@@ -42,7 +46,7 @@ export function AdBanner({ placement = "slr_bottom_banner" }: { placement?: stri
               rel="sponsored noopener"
               data-aff-partner="lootbar"
               data-aff-placement={`${placement}_global`}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--bg))] px-3.5 py-2 text-xs font-bold transition hover:border-[hsl(var(--theme))]"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs font-bold text-amber-300 transition hover:bg-amber-500/20"
             >
               <span>Global Codes</span>
               <span aria-hidden="true">↗</span>

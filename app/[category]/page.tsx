@@ -9,7 +9,6 @@ import { AdBanner } from "@/components/AdBanner";
 type Props = { params: Promise<{ category: string }> };
 
 export function generateStaticParams() {
-  // 只为真正有内容的分类建路由，避免产出点进去是 404 的死链
   return getNavCategories().map((c) => ({ category: c.slug }));
 }
 
@@ -18,43 +17,49 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const label = categoryLabel(category);
   return {
     title: `${site.gameName} ${label}`,
-    description: `Every ${site.gameName} ${label.toLowerCase()} page, each one checked against official sources.`,
+    description: `Verified ${site.gameName} ${label.toLowerCase()} workbench modules and data tables.`,
     alternates: { canonical: `/${category}` },
   };
 }
 
-/** 导航页：批量展示一个分类下的内页，不必手工逐个建页。 */
 export default async function CategoryPage({ params }: Props) {
   const { category } = await params;
   const docs = getDocsByCategory(category);
   if (docs.length === 0) notFound();
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12">
-      <nav className="text-sm text-[hsl(var(--muted))]">
-        <Link href="/" className="hover:underline">{site.siteName}</Link> / {categoryLabel(category)}
-      </nav>
-      <h1 className="mt-2 text-3xl font-bold">{site.gameName} {categoryLabel(category)}</h1>
+    <main className="mx-auto max-w-6xl px-4 py-8">
+      <div className="border-b border-slate-800 pb-4">
+        <nav className="font-mono text-xs text-slate-400">
+          <Link href="/" className="text-rose-400 hover:underline">{site.siteName}</Link> / {categoryLabel(category)}
+        </nav>
+        <h1 className="mt-2 text-3xl font-extrabold text-white">{site.gameName} — {categoryLabel(category)}</h1>
+      </div>
+
       <AdBanner placement="slr_category_top" />
+
       <ul className="mt-6 grid gap-4 sm:grid-cols-2">
         {docs.map((d) => (
           <li key={d.slug}>
-            <Link href={`/${d.category}/${d.slug}`} className="block h-full overflow-hidden rounded-2xl border border-b-4 border-[hsl(var(--border))] bg-[hsl(var(--card))] transition hover:-translate-y-0.5 hover:border-[hsl(var(--theme))]">
+            <Link
+              href={`/${d.category}/${d.slug}`}
+              className="group block h-full overflow-hidden rounded-2xl border border-slate-800 bg-[#0d1320] transition hover:-translate-y-0.5 hover:border-rose-500/60"
+            >
               {d.image && (
-                <div className={`relative aspect-[16/9] ${categoryImageFit(d.category) === "contain" ? "bg-[hsl(var(--theme))]/10 p-6" : ""}`}>
+                <div className={`relative aspect-[16/9] ${categoryImageFit(d.category) === "contain" ? "bg-slate-950 p-6" : "bg-slate-950"}`}>
                   <Image
                     src={d.image}
-                    alt=""
+                    alt={d.title}
                     fill
                     sizes="(max-width: 640px) 100vw, 490px"
-                    className={categoryImageFit(d.category) === "contain" ? "object-contain" : "object-cover"}
+                    className={categoryImageFit(d.category) === "contain" ? "object-contain" : "object-cover transition group-hover:scale-105"}
                   />
                 </div>
               )}
               <div className="p-5">
-                <h2 className="text-lg font-bold">{d.title}</h2>
-                <p className="mt-1 text-sm text-[hsl(var(--muted))]">{d.description}</p>
-                {d.updated && <p className="mt-2 text-xs text-[hsl(var(--muted))]">Updated {d.updated}</p>}
+                <h2 className="text-lg font-extrabold text-white group-hover:text-rose-300">{d.title}</h2>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{d.description}</p>
+                {d.updated && <p className="mt-2.5 font-mono text-[11px] text-emerald-400">Verified {d.updated}</p>}
               </div>
             </Link>
           </li>
