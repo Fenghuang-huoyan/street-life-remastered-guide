@@ -115,8 +115,8 @@ export function ArmoryRobuxPlanner({
   );
 
   const plan = useMemo(() => optimizeRobuxGiftCards(shortfallRobux), [shortfallRobux]);
-  const usUrl = (monetizationConfig.lootbarRobloxUrl || "").trim();
-  const globalUrl = (monetizationConfig.lootbarGlobalUrl || "").trim();
+  const robuxUrl = (monetizationConfig.u7buyRobuxUrl || "").trim();
+  const giftCardUrl = (monetizationConfig.u7buyGiftCardUrl || "").trim();
 
   return (
     <section
@@ -249,14 +249,14 @@ export function ArmoryRobuxPlanner({
           <div className="text-xs text-slate-300">
             {shortfallRobux > 0 ? (
               <span>
-                Need <strong className="font-mono text-white">{shortfallRobux.toLocaleString("en-US")} R$</strong> more? Redeem{" "}
-                <strong className="font-mono text-emerald-300">{plan.comboSummary}</strong> on web for{" "}
-                <strong className="font-mono text-amber-300">{plan.totalRobux.toLocaleString("en-US")} R$</strong> total.
+                Need <strong className="font-mono text-white">{shortfallRobux.toLocaleString("en-US")} R$</strong> more? Buy cheap Robux / in-game pass gift on{" "}
+                <strong className="text-emerald-300">U7BUY (4.9★, no password needed)</strong> or redeem{" "}
+                <strong className="font-mono text-amber-300">{plan.comboSummary}</strong> ({plan.totalRobux.toLocaleString("en-US")} R$).
               </span>
             ) : totalRobux > 0 ? (
-              <span>Your owned Robux already covers this loadout—or grab a spare Web Card for +25% bonus Robux.</span>
+              <span>Your owned Robux already covers this loadout—or stock up on discounted Robux &amp; Gift Cards on U7BUY.</span>
             ) : (
-              <span>Select any Gamepass below to compute your exact Robux shortfall and cheapest gift card bundle.</span>
+              <span>Select any Gamepass below to compute your exact Robux shortfall and cheapest top-up option.</span>
             )}
           </div>
 
@@ -270,33 +270,33 @@ export function ArmoryRobuxPlanner({
                 Clear
               </button>
             )}
-            {usUrl && (
+            {robuxUrl && (
               <a
-                href={usUrl}
+                href={robuxUrl}
                 target="_blank"
                 rel="sponsored noopener"
-                data-aff-partner="lootbar"
+                data-aff-partner="u7buy"
                 data-aff-placement={placement}
                 className="inline-flex min-h-[42px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2.5 text-center text-xs font-extrabold !text-white !no-underline shadow-lg shadow-rose-950/50 transition hover:bg-rose-500"
               >
                 <span>
                   {shortfallRobux > 0
-                    ? `Cover ${shortfallRobux.toLocaleString("en-US")} R$ Shortfall — $${plan.totalUsd} Card on LootBar`
-                    : "Discounted US Roblox Cards (LootBar)"}
+                    ? `Cover ${shortfallRobux.toLocaleString("en-US")} R$ Shortfall — Cheap Robux on U7BUY`
+                    : "Get Cheap Robux & Pass Gifting (U7BUY)"}
                 </span>
                 <span aria-hidden="true">↗</span>
               </a>
             )}
-            {globalUrl && (
+            {giftCardUrl && (
               <a
-                href={globalUrl}
+                href={giftCardUrl}
                 target="_blank"
                 rel="sponsored noopener"
-                data-aff-partner="lootbar"
-                data-aff-placement={`${placement}_global`}
+                data-aff-partner="u7buy"
+                data-aff-placement={`${placement}_giftcard`}
                 className="inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2.5 text-xs font-bold !text-amber-300 !no-underline transition hover:bg-amber-500/20"
               >
-                <span>Global Codes</span>
+                <span>{shortfallRobux > 0 ? `$${plan.totalUsd} Gift Card` : "Roblox Gift Cards"}</span>
                 <span aria-hidden="true">↗</span>
               </a>
             )}

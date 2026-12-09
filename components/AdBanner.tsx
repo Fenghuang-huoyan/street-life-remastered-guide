@@ -1,9 +1,9 @@
 import { monetizationConfig } from "@/config/monetization.config";
 
 export function AdBanner({ placement = "slr_bottom_banner" }: { placement?: string }) {
-  const usUrl = (monetizationConfig.lootbarRobloxUrl || "").trim();
-  const globalUrl = (monetizationConfig.lootbarGlobalUrl || "").trim();
-  if (!usUrl && !globalUrl) return null;
+  const robuxUrl = (monetizationConfig.u7buyRobuxUrl || "").trim();
+  const giftCardUrl = (monetizationConfig.u7buyGiftCardUrl || "").trim();
+  if (!robuxUrl && !giftCardUrl) return null;
 
   return (
     <aside
@@ -14,10 +14,10 @@ export function AdBanner({ placement = "slr_bottom_banner" }: { placement?: stri
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center rounded-md bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-rose-300">
-              ROBUX GIFT CARD SAVINGS
+              CHEAP ROBUX &amp; IN-GAME PASS GIFTING
             </span>
             <span className="font-mono text-[11px] font-semibold text-amber-300">
-              +25% Web Redeem Bonus vs. Mobile App
+              Trustpilot 4.9★ · No Password Needed
             </span>
           </div>
           <h3 className="text-base font-extrabold text-white">
@@ -26,29 +26,29 @@ export function AdBanner({ placement = "slr_bottom_banner" }: { placement?: stri
           <p className="text-xs text-slate-400">{monetizationConfig.disclosure}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          {usUrl && (
+          {robuxUrl && (
             <a
-              href={usUrl}
+              href={robuxUrl}
               target="_blank"
               rel="sponsored noopener"
-              data-aff-partner="lootbar"
+              data-aff-partner="u7buy"
               data-aff-placement={placement}
               className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-extrabold text-white shadow-md shadow-rose-950/50 transition hover:bg-rose-500"
             >
-              <span>Roblox US Gift Cards (LootBar)</span>
+              <span>Cheap Robux &amp; Pass Gifting (U7BUY)</span>
               <span aria-hidden="true">↗</span>
             </a>
           )}
-          {globalUrl && (
+          {giftCardUrl && (
             <a
-              href={globalUrl}
+              href={giftCardUrl}
               target="_blank"
               rel="sponsored noopener"
-              data-aff-partner="lootbar"
-              data-aff-placement={`${placement}_global`}
+              data-aff-partner="u7buy"
+              data-aff-placement={`${placement}_giftcard`}
               className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs font-bold text-amber-300 transition hover:bg-amber-500/20"
             >
-              <span>Global Codes</span>
+              <span>Roblox Gift Cards</span>
               <span aria-hidden="true">↗</span>
             </a>
           )}

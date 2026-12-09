@@ -1,7 +1,6 @@
 export const monetizationConfig = {
-  lootbarRobloxUrl: "https://www.lootbar.com/gift-card/roblox-us-gift-card?aff_short=dropcodex",
-  lootbarGlobalUrl: "https://www.lootbar.com/gift-card/roblox-gift-card-global?aff_short=dropcodex",
-  eldoradoAffiliateUrl: "",
+  u7buyRobuxUrl: "https://www.u7buy.com/roblox/roblox-robux?referral-code=IoX8zaUp",
+  u7buyGiftCardUrl: "https://www.u7buy.com/roblox/gift-cards?referral-code=IoX8zaUp",
   disclosure:
-    "Partner links to discounted Roblox gift cards may earn a small referral commission at no extra cost to you. Never share your Roblox account password.",
+    "Partner links to discounted Robux, pass gifting & digital Roblox gift cards on U7BUY (Trustpilot 4.9★ · 26K+ reviews) may earn a referral commission at no extra cost to you. Never share your Roblox account password.",
 };
