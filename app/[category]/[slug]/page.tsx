@@ -91,7 +91,7 @@ export default async function DocPage({ params }: Props) {
           />
         </article>
 
-        <AdBanner placement="slr_bottom_banner" />
+        {!hasEmbeddedPlanner && <AdBanner placement="slr_bottom_banner" />}
 
         <section className="mt-10 rounded-xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5">
           <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">

@@ -62,6 +62,7 @@ export function ArmoryRobuxPlanner({
   const [query, setQuery] = useState("");
   const [sortBy, setSortBy] = useState<"price-desc" | "price-asc">("price-desc");
   const [selectedIds, setSelectedIds] = useState<number[]>(parsedInitialIds);
+  const [ownedRobuxInput, setOwnedRobuxInput] = useState<string>("0");
 
   const toggleId = (id: number, price: number | null) => {
     if (price === null) return;
@@ -101,15 +102,27 @@ export function ArmoryRobuxPlanner({
     [selectedPasses]
   );
 
-  const plan = useMemo(() => optimizeRobuxGiftCards(totalRobux), [totalRobux]);
+  const ownedRobux = useMemo(() => {
+    const clean = ownedRobuxInput.replace(/[^\d]/g, "");
+    if (!clean) return 0;
+    const parsed = parseInt(clean, 10);
+    return Number.isFinite(parsed) && parsed > 0 ? Math.min(parsed, 999999) : 0;
+  }, [ownedRobuxInput]);
+
+  const shortfallRobux = useMemo(
+    () => Math.max(0, totalRobux - ownedRobux),
+    [totalRobux, ownedRobux]
+  );
+
+  const plan = useMemo(() => optimizeRobuxGiftCards(shortfallRobux), [shortfallRobux]);
   const usUrl = (monetizationConfig.lootbarRobloxUrl || "").trim();
   const globalUrl = (monetizationConfig.lootbarGlobalUrl || "").trim();
 
   return (
     <section
       id="armory-workbench"
-      aria-label="Street Life Remastered Official Gamepass & Robux Loadout Planner"
-      className="my-6 rounded-2xl border border-slate-800 bg-[#0d1320]/95 shadow-2xl overflow-hidden"
+      aria-label="Street Life Remastered Official Gamepass & Robux Shortfall Planner"
+      className="my-6 scroll-mt-24 rounded-2xl border border-slate-800 bg-[#0d1320]/95 shadow-2xl overflow-hidden"
     >
       {/* Top Workbench Telemetry Header */}
       <div className="border-b border-slate-800/90 bg-gradient-to-r from-rose-950/40 via-[#111827] to-amber-950/25 px-4 py-4 sm:px-6">
@@ -120,10 +133,10 @@ export function ArmoryRobuxPlanner({
               <span>OFFICIAL ROBLOX API VERIFIED · 31 LIVE PASSES</span>
             </div>
             <h2 className="mt-1 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-              Gun Spawner &amp; Gamepass Robux Loadout Calculator
+              Gamepass Shortfall &amp; Cheapest Robux Gift Card Calculator
             </h2>
             <p className="mt-0.5 text-xs text-slate-400">
-              Click any official spawner or cash multiplier to build your street loadout and compute the lowest-cost Roblox Web Gift Card bundle.
+              1) Pick target passes → 2) Enter your current Robux balance → 3) Cover only the exact shortfall with the lowest-cost Web Gift Card (+25% bonus).
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -142,39 +155,112 @@ export function ArmoryRobuxPlanner({
         </div>
       </div>
 
-      {/* Live Loadout Checkout Summary Bar */}
+      {/* Live Loadout -> Owned Robux -> Net Shortfall -> Cheapest Bundle Bar */}
       <div className="border-b border-slate-800 bg-[#090e18] px-4 py-4 sm:px-6">
-        <div className="grid gap-3 lg:grid-cols-12 lg:items-center">
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:col-span-7">
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-2.5">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Selected Loadout ({selectedPasses.length})
-              </span>
-              <strong className="mt-0.5 block font-mono text-lg font-extrabold text-amber-400">
-                {totalRobux.toLocaleString("en-US")} R$
-              </strong>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-2.5">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              1. Target Loadout ({selectedPasses.length})
+            </span>
+            <strong className="mt-1 block font-mono text-lg font-extrabold text-amber-400">
+              {totalRobux.toLocaleString("en-US")} R$
+            </strong>
+            <span className="mt-0.5 block text-[11px] text-slate-400">
+              Official Roblox pass total
+            </span>
+          </div>
+
+          <div className="rounded-xl border border-sky-500/35 bg-slate-900/85 px-3.5 py-2.5">
+            <label
+              htmlFor={`owned-robux-${placement}`}
+              className="block text-[11px] font-semibold uppercase tracking-wider text-sky-300"
+            >
+              2. Owned Robux Balance
+            </label>
+            <div className="mt-1 flex items-center gap-1.5">
+              <input
+                id={`owned-robux-${placement}`}
+                type="text"
+                inputMode="numeric"
+                value={ownedRobuxInput}
+                onChange={(e) => setOwnedRobuxInput(e.target.value.replace(/[^\d]/g, "").slice(0, 6))}
+                placeholder="0"
+                aria-label="Owned Robux balance"
+                className="min-w-0 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 font-mono text-sm font-bold text-white focus:border-sky-400 focus:outline-none"
+              />
+              <span className="shrink-0 font-mono text-xs font-bold text-slate-400">R$</span>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-2.5">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Optimal Web Card Combo
-              </span>
-              <strong className="mt-0.5 block font-mono text-xs sm:text-sm font-bold text-emerald-400 leading-snug">
-                {totalRobux > 0 ? `$${plan.totalUsd} (${plan.comboSummary})` : "$0"}
-              </strong>
-            </div>
-            <div className="col-span-2 sm:col-span-1 rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-2.5">
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Leftover / Mobile Compare
-              </span>
-              <strong className="mt-0.5 block font-mono text-xs font-bold text-sky-300">
-                {totalRobux > 0
-                  ? `+${plan.leftoverRobux.toLocaleString("en-US")} R$ spare (vs $${plan.mobileEquivUsd} App)`
-                  : "Web redeem gives +25% R$"}
-              </strong>
+            <div className="mt-1.5 flex flex-wrap gap-1">
+              {[0, 400, 800, 1700].map((val) => (
+                <button
+                  key={val}
+                  type="button"
+                  onClick={() => setOwnedRobuxInput(String(val))}
+                  className={`cursor-pointer rounded px-1.5 py-0.5 font-mono text-[10px] font-bold transition ${
+                    ownedRobux === val
+                      ? "bg-sky-500/25 text-sky-200 border border-sky-400/50"
+                      : "bg-slate-800 text-slate-400 hover:text-white"
+                  }`}
+                >
+                  {val.toLocaleString("en-US")}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-2 lg:col-span-5">
+          <div className="rounded-xl border border-rose-500/35 bg-rose-950/20 px-3.5 py-2.5">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-rose-300">
+              3. Net Shortfall Needed
+            </span>
+            <strong className="mt-1 block font-mono text-lg font-extrabold text-white">
+              {shortfallRobux > 0
+                ? `${shortfallRobux.toLocaleString("en-US")} R$`
+                : totalRobux > 0
+                  ? "0 R$ (Covered)"
+                  : "0 R$"}
+            </strong>
+            <span className="mt-0.5 block text-[11px] text-slate-400">
+              {ownedRobux > 0 && totalRobux > 0
+                ? `${totalRobux.toLocaleString("en-US")} − ${ownedRobux.toLocaleString("en-US")} R$ owned`
+                : "Exact gap left to unlock"}
+            </span>
+          </div>
+
+          <div className="rounded-xl border border-emerald-500/35 bg-emerald-950/20 px-3.5 py-2.5">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+              4. Cheapest Web Card Bundle
+            </span>
+            <strong className="mt-1 block font-mono text-sm font-extrabold text-emerald-400 leading-snug">
+              {shortfallRobux > 0
+                ? `$${plan.totalUsd} (${plan.comboSummary})`
+                : totalRobux > 0
+                  ? "$0 Card Needed"
+                  : "$0"}
+            </strong>
+            <span className="mt-0.5 block font-mono text-[11px] text-sky-300">
+              {shortfallRobux > 0
+                ? `+${plan.leftoverRobux.toLocaleString("en-US")} R$ spare (vs $${plan.mobileEquivUsd} App)`
+                : "Web redeem gives +25% R$"}
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/30 bg-gradient-to-r from-rose-950/40 via-slate-900/90 to-amber-950/30 p-2.5 sm:px-3.5">
+          <div className="text-xs text-slate-300">
+            {shortfallRobux > 0 ? (
+              <span>
+                Need <strong className="font-mono text-white">{shortfallRobux.toLocaleString("en-US")} R$</strong> more? Redeem{" "}
+                <strong className="font-mono text-emerald-300">{plan.comboSummary}</strong> on web for{" "}
+                <strong className="font-mono text-amber-300">{plan.totalRobux.toLocaleString("en-US")} R$</strong> total.
+              </span>
+            ) : totalRobux > 0 ? (
+              <span>Your owned Robux already covers this loadout—or grab a spare Web Card for +25% bonus Robux.</span>
+            ) : (
+              <span>Select any Gamepass below to compute your exact Robux shortfall and cheapest gift card bundle.</span>
+            )}
+          </div>
+
+          <div className="flex w-full sm:w-auto flex-wrap items-center justify-end gap-2">
             {selectedPasses.length > 0 && (
               <button
                 type="button"
@@ -191,11 +277,11 @@ export function ArmoryRobuxPlanner({
                 rel="sponsored noopener"
                 data-aff-partner="lootbar"
                 data-aff-placement={placement}
-                className="inline-flex min-h-[42px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-extrabold !text-white !no-underline shadow-lg shadow-rose-950/50 transition hover:bg-rose-500"
+                className="inline-flex min-h-[42px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2.5 text-center text-xs font-extrabold !text-white !no-underline shadow-lg shadow-rose-950/50 transition hover:bg-rose-500"
               >
                 <span>
-                  {totalRobux > 0
-                    ? `Get $${plan.totalUsd} Roblox Gift Card on LootBar`
+                  {shortfallRobux > 0
+                    ? `Cover ${shortfallRobux.toLocaleString("en-US")} R$ Shortfall — $${plan.totalUsd} Card on LootBar`
                     : "Discounted US Roblox Cards (LootBar)"}
                 </span>
                 <span aria-hidden="true">↗</span>

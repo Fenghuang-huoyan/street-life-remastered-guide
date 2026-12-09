@@ -180,7 +180,7 @@ export default function Home() {
       </section>
 
       {/* Primary Interactive Workbench */}
-      <ArmoryRobuxPlanner placement="slr_home_workbench" />
+      <ArmoryRobuxPlanner placement="slr_home_shortfall" />
 
       {/* 6 High-Density Tactical Field Guides */}
       <section className="mt-10">
