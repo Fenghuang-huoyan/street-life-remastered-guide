@@ -62,6 +62,22 @@ const TACTICAL_MODULES = [
     stat: "Armored SUV: 2,000 R$",
     image: "/images/official/promo-6.png",
   },
+  {
+    tag: "HEIST TOOLS & WATCH",
+    title: "How to Get Duffle Bag, C4 & Unequip Watch",
+    desc: "Exact Merchant & Black Market setup for Duffle Bags and C4, 2x Duffle Size (500 R$) vault payout math, Trunk Storage backup, and removing watches.",
+    href: "/robberies/street-life-remastered-duffle-bag-and-c4",
+    stat: "2x Duffle: 500 R$",
+    image: "/images/official/promo-4.png",
+  },
+  {
+    tag: "FAST XP & RANK",
+    title: "How to Level Up Fast & Best XP Loops",
+    desc: "Zero-death solo store & farming XP circuit vs. 100% gang turf captures, 10–30m vault rotations, and Looting / Farmer Plus multipliers.",
+    href: "/guide/street-life-remastered-how-to-level-up-fast",
+    stat: "Solo & Gang XP",
+    image: "/images/official/promo-2.png",
+  },
 ];
 
 export default function Home() {
