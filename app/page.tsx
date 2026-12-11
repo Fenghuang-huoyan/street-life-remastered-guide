@@ -7,6 +7,14 @@ import { SLR_BADGES } from "@/lib/gamepasses";
 
 const TACTICAL_MODULES = [
   {
+    tag: "CROSSHAIR VAULT",
+    title: "Crosshair Codes & 1-Click ID Preview",
+    desc: "Copy 12 verified Street Life Remastered crosshair codes (OMNI 981009490, Blue Dot 1175800513, Red Dot, White Cross V2) with instant night-sight preview.",
+    href: "/codes/street-life-remastered-crosshair-codes",
+    stat: "12 Verified IDs",
+    image: "/images/official/promo-5.png",
+  },
+  {
     tag: "ARMORY & SPAWNERS",
     title: "Guns, Turf Crates & All 13 Spawners",
     desc: "Compare free Gang Turf crate drops (ARP Dragon, M16) against permanent Robux gun spawners from Knife (150 R$) & P90 (450 R$) to FrozenDrac (6,500 R$).",

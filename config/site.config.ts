@@ -121,8 +121,8 @@ export const site = {
         subLinks: [{ label: "Guns", href: "/guns/street-life-remastered-guns" }, { label: "Cars", href: "/cars/street-life-remastered-cars" }],
       },
       {
-        number: "4", title: "Codes and Admin", description: "Whether redeemable codes exist, and what admin means in private servers.", href: "/codes/street-life-remastered-codes", image: IMG.icon,
-        subLinks: [{ label: "Admin", href: "/admin/street-life-remastered-admin-commands" }],
+        number: "4", title: "Codes, Crosshairs & Radio IDs", description: "1-click crosshair decal IDs, working 100 R$ Radio song IDs, free $12k Group claim, and private server admin.", href: "/codes/street-life-remastered-crosshair-codes", image: IMG.icon,
+        subLinks: [{ label: "Song IDs", href: "/codes/street-life-remastered-song-id-codes" }, { label: "Redeem Codes", href: "/codes/street-life-remastered-codes" }, { label: "Admin", href: "/admin/street-life-remastered-admin-commands" }],
       },
     ] as StartCard[],
   },

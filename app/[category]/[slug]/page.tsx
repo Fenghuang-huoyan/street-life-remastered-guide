@@ -7,6 +7,7 @@ import { site } from "@/config/site.config";
 import { getAllDocs, getDoc, categoryLabel } from "@/lib/content";
 import { AdBanner } from "@/components/AdBanner";
 import { ArmoryRobuxPlanner } from "@/components/ArmoryRobuxPlanner";
+import { CrosshairPreviewVault } from "@/components/CrosshairPreviewVault";
 import { JsonLd, articleSchema, breadcrumbSchema } from "@/components/JsonLd";
 
 type Props = { params: Promise<{ category: string; slug: string }> };
@@ -76,12 +77,13 @@ export default async function DocPage({ params }: Props) {
 
         {!hasEmbeddedPlanner && <AdBanner placement="slr_doc_top" />}
 
-        <article className="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-200 [&_a]:text-rose-400 [&_a]:font-semibold [&_a]:underline [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:text-white [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-slate-100 [&_img]:w-full [&_img]:rounded-xl [&_li]:ml-5 [&_li]:list-disc [&_ol>li]:list-decimal [&_p]:text-slate-200 [&_strong]:text-white [&_table]:w-full [&_table]:border-collapse [&_table]:text-xs sm:[&_table]:text-sm [&_td]:border [&_td]:border-slate-800 [&_td]:px-3 [&_td]:py-2.5 [&_th]:border [&_th]:border-slate-800 [&_th]:bg-slate-900/90 [&_th]:px-3 [&_th]:py-2.5 [&_th]:text-left [&_th]:font-bold [&_th]:text-slate-200">
+        <article className="mt-6 space-y-4 break-words text-sm sm:text-base leading-relaxed text-slate-200 [&_a]:text-rose-400 [&_a]:font-semibold [&_a]:underline [&_code]:[overflow-wrap:anywhere] [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:text-white [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-slate-100 [&_img]:w-full [&_img]:rounded-xl [&_li]:ml-5 [&_li]:list-disc [&_ol>li]:list-decimal [&_p]:text-slate-200 [&_strong]:text-white [&_table]:w-full [&_table]:border-collapse [&_table]:text-xs sm:[&_table]:text-sm [&_td]:border [&_td]:border-slate-800 [&_td]:px-3 [&_td]:py-2.5 [&_th]:border [&_th]:border-slate-800 [&_th]:bg-slate-900/90 [&_th]:px-3 [&_th]:py-2.5 [&_th]:text-left [&_th]:font-bold [&_th]:text-slate-200">
           <MDXRemote
             source={doc.body}
             options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
             components={{
               ArmoryRobuxPlanner,
+              CrosshairPreviewVault,
               table: (props) => (
                 <div className="my-4 overflow-x-auto rounded-xl border border-slate-800">
                   <table {...props} />
